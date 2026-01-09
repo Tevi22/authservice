@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Register | Auth Service</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+
+    <div class="container">
+        <h2>User Registration</h2>
+
+        <form id="registerForm">
+            <input type="text" id="username" placeholder="Username" required />
+            <input type="password" id="password" placeholder="Password" required />
+            <input type="email" id="email" placeholder="Email" required />
+            <button type="submit">Register</button>
+        </form>
+
+        <p id="message"></p>
+        <p>
+            Already have an account?
+            <a href="login.html">Login</a>
+        </p>
+    </div>
+
+    <script>
+        /**
+         * Sends registration data to REST API
+         */
+        document.getElementById("registerForm").addEventListener("submit", async function(e) {
+            e.preventDefault();
+
+            const response = await fetch("/api/auth/register", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    username: username.value,
+                    password: password.value,
+                    email: email.value
+                })
+            });
+
+            const message = document.getElementById("message");
+
+            if (response.ok) {
+                message.textContent = "Registration successful!";
+                message.className = "success";
+            } else {
+                message.textContent = "Username already exists.";
+                message.className = "error";
+            }
+        });
+    </script>
+
+</body>
+
+</html>

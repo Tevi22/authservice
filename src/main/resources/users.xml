@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<users>
+    <user>
+        <email>admin@example.com</email>
+        <password>password123</password>
+        <username>admin</username>
+    </user>
+    <user>
+        <email>tevindavis@icloud.com</email>
+        <password>password@2468</password>
+        <username>tevi22</username>
+    </user>
+</users>
